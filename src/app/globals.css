@@ -1,0 +1,36 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-poppins), system-ui, sans-serif;
+}
+
+@theme {
+  --color-ink: #000000;
+  --color-panel: #0a0708;
+  --color-card: #1a171b;
+  --color-pill: #292929;
+  --color-muted: #8f8f8f;
+  --color-crimson: #801a23;
+  /* Same hue, lighter: for small text, where crimson is too dark on black. */
+  --color-crimson-bright: #cf4450;
+
+  /* Page widths, shared by every section. */
+  --container-page: 56rem;
+  --container-content: 49rem;
+}
+
+@layer base {
+  html {
+    background: var(--color-ink);
+    color: #fff;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-crimson-bright);
+    outline-offset: 4px;
+  }
+}
