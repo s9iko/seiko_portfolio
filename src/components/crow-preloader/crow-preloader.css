@@ -1,0 +1,76 @@
+/* Crow preloader. The overlay is opaque before any script runs, so the page
+   never flashes, and it removes itself if the script never arrives. */
+
+.crow-preloader {
+  --crow-eye: min(20.8vw, 20.5vh);
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: #000;
+  color: #f4eeee;
+  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', sans-serif;
+  animation: crow-failsafe 0.5s 12s forwards;
+}
+.crow-preloader[hidden] { display: none; }
+
+/* Script is running: its own timers take over, and the canvas paints the black. */
+.crow-preloader[data-state] { animation: none; background: none; }
+
+.crow-preloader canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.crow-preloader__count {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(47% + var(--crow-eye) * 1.95);
+  margin: 0;
+  text-align: center;
+  font-size: clamp(17px, calc(var(--crow-eye) * 0.15), 26px);
+  font-weight: 300;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  opacity: 0;
+  animation: crow-appear 1.2s 0.7s ease-out forwards;
+}
+
+.crow-preloader__skip {
+  position: absolute;
+  right: max(12px, env(safe-area-inset-right));
+  bottom: max(12px, env(safe-area-inset-bottom));
+  min-width: 64px;
+  min-height: 44px;
+  padding: 0 16px;
+  border: 0;
+  border-radius: 22px;
+  background: none;
+  color: rgb(244 238 238 / 0.62);
+  font: inherit;
+  font-size: 14px;
+  cursor: pointer;
+  opacity: 0;
+  animation: crow-appear 0.8s 1.6s ease-out forwards;
+  transition: color 0.2s;
+}
+.crow-preloader__skip:hover { color: #fff; }
+.crow-preloader__skip:focus-visible { outline: 2px solid #e0223a; outline-offset: -4px; color: #fff; }
+
+.crow-preloader:is([data-state='leaving'], [data-state='revealing'], [data-state='done']) :is(.crow-preloader__count, .crow-preloader__skip) {
+  animation: crow-vanish 0.4s ease-in forwards;
+}
+.crow-preloader:is([data-state='revealing'], [data-state='fading'], [data-state='done']) { pointer-events: none; }
+.crow-preloader[data-state='fading'] { opacity: 0; transition: opacity 0.4s linear; }
+.crow-preloader[data-state='done'] { visibility: hidden; }
+
+/* The gutter keeps the scrollbar's space, so the page is laid out at its final
+   width while locked, and scroll-pinned sections measure correctly. */
+.crow-preloader-lock { overflow: hidden; scrollbar-gutter: stable; }
+
+@keyframes crow-appear { to { opacity: 1; } }
+@keyframes crow-vanish { from { opacity: 1; } to { opacity: 0; } }
+@keyframes crow-failsafe { to { opacity: 0; visibility: hidden; } }
