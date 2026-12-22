@@ -7,10 +7,19 @@ import Icon from "./ui/Icon";
 
 const items = [
   { id: "home", label: "Home" },
-  { id: "about", label: "About Me" },
   { id: "projects", label: "Projects" },
+  { id: "about", label: "About Me" },
   { id: "contact", label: "Contact me" },
 ];
+
+/** Sections to watch, and the link each one highlights. The intro has no link of its own. */
+const highlights: Record<string, string> = {
+  home: "home",
+  intro: "home",
+  projects: "projects",
+  about: "about",
+  contact: "contact",
+};
 
 export default function Navbar() {
   const [active, setActive] = useState("home");
@@ -19,11 +28,11 @@ export default function Navbar() {
     // A section is active while it crosses a thin band at mid-screen.
     const observer = new IntersectionObserver(
       (entries) => {
-        for (const entry of entries) if (entry.isIntersecting) setActive(entry.target.id);
+        for (const entry of entries) if (entry.isIntersecting) setActive(highlights[entry.target.id]);
       },
       { rootMargin: "-49% 0px -50% 0px" },
     );
-    for (const { id } of items) {
+    for (const id of Object.keys(highlights)) {
       const section = document.getElementById(id);
       if (section) observer.observe(section);
     }

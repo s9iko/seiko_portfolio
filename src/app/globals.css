@@ -19,6 +19,19 @@
   --container-content: 49rem;
 }
 
+/* Full-width band behind My Projects and Contact. */
+@utility panel-surface {
+  border-block: 1px solid #858384;
+  background: var(--color-panel);
+}
+
+/* The one background shared by every rounded card. */
+@utility card-surface {
+  border: 1px solid #858384;
+  border-radius: 1rem;
+  background: var(--color-card);
+}
+
 @layer base {
   html {
     background: var(--color-ink);
