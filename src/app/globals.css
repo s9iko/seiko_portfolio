@@ -19,17 +19,18 @@
   --container-content: 49rem;
 }
 
-/* Full-width band behind My Projects and Contact. */
+/* Full-width band behind My Projects and Contact. Translucent so the terminal
+   backdrop shows through it. */
 @utility panel-surface {
   border-block: 1px solid #858384;
-  background: var(--color-panel);
+  background: color-mix(in srgb, var(--color-panel) 60%, transparent);
 }
 
-/* The one background shared by every rounded card. */
+/* The one background shared by every rounded card. Translucent for the same reason. */
 @utility card-surface {
   border: 1px solid #858384;
   border-radius: 1rem;
-  background: var(--color-card);
+  background: color-mix(in srgb, var(--color-card) 60%, transparent);
 }
 
 @layer base {
