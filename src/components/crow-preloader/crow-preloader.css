@@ -7,8 +7,8 @@
   inset: 0;
   z-index: 9999;
   background: #000;
-  color: #f4eeee;
-  font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Helvetica Neue', 'Segoe UI', sans-serif;
+  color: #f0626a;
+  font-family: inherit; /* the site's own typeface */
   animation: crow-failsafe 0.5s 12s forwards;
 }
 .crow-preloader[hidden] { display: none; }
@@ -24,44 +24,78 @@
   height: 100%;
 }
 
-.crow-preloader__count {
+/* Load indicator: one crow feather, lit from quill to tip as the page loads. */
+.crow-preloader__load {
   position: absolute;
-  left: 0;
-  right: 0;
-  top: calc(47% + var(--crow-eye) * 1.95);
-  margin: 0;
-  text-align: center;
-  font-size: clamp(17px, calc(var(--crow-eye) * 0.15), 26px);
-  font-weight: 300;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
+  left: 50%;
+  top: calc(47% + var(--crow-eye) * 1.72);
+  width: max(150px, calc(var(--crow-eye) * 1.5));
+  translate: -50% 0;
   opacity: 0;
   animation: crow-appear 1.2s 0.7s ease-out forwards;
 }
+.crow-preloader__load svg { display: block; width: 100%; height: auto; overflow: visible; }
+.crow-preloader__unlit { fill: #12040a; stroke: #7c1526; stroke-width: 0.8; }
+.crow-preloader__lit {
+  filter: drop-shadow(0 0 5px rgb(224 34 58 / 0.55));
+}
+/* The mask's soft right edge travels along the feather (330 = its SVG width). */
+.crow-preloader__light { transform: translateX(calc(var(--crow-progress, 0) * 330px)); }
+.crow-preloader__count {
+  margin: 8px 0 0;
+  text-align: center;
+  color: #f0626a;
+  font-size: clamp(14px, calc(var(--crow-eye) * 0.1), 18px);
+  font-weight: 500;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 14px rgb(224 34 58 / 0.7);
+}
+.crow-preloader__count::after { content: '%'; }
 
+/* Skip: underlined by the same tapering line that edges the eyelid. */
 .crow-preloader__skip {
   position: absolute;
-  right: max(12px, env(safe-area-inset-right));
-  bottom: max(12px, env(safe-area-inset-bottom));
-  min-width: 64px;
+  right: max(16px, env(safe-area-inset-right));
+  bottom: max(16px, env(safe-area-inset-bottom));
+  min-width: 76px;
   min-height: 44px;
   padding: 0 16px;
   border: 0;
-  border-radius: 22px;
   background: none;
-  color: rgb(244 238 238 / 0.62);
+  color: #dc5560;
   font: inherit;
   font-size: 14px;
+  font-weight: 500;
   cursor: pointer;
   opacity: 0;
   animation: crow-appear 0.8s 1.6s ease-out forwards;
-  transition: color 0.2s;
+  transition: color 0.25s, text-shadow 0.25s;
 }
-.crow-preloader__skip:hover { color: #fff; }
-.crow-preloader__skip:focus-visible { outline: 2px solid #e0223a; outline-offset: -4px; color: #fff; }
+.crow-preloader__skip::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 7px;
+  height: 2px;
+  border-radius: 50%;
+  background: linear-gradient(90deg, transparent, #c8142e 30%, #ff8070 52%, #c8142e 74%, transparent);
+  opacity: 0.75;
+  scale: 0.7 1;
+  transition: scale 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s;
+}
+.crow-preloader__skip:hover, .crow-preloader__skip:focus-visible { color: #ff9a8e; text-shadow: 0 0 14px rgb(224 34 58 / 0.8); }
+.crow-preloader__skip:hover::after, .crow-preloader__skip:focus-visible::after { scale: 1; opacity: 1; }
+.crow-preloader__skip:focus-visible { outline: 2px solid #e0223a; outline-offset: -2px; }
 
-.crow-preloader:is([data-state='leaving'], [data-state='revealing'], [data-state='done']) :is(.crow-preloader__count, .crow-preloader__skip) {
+.crow-preloader:is([data-state='leaving'], [data-state='revealing'], [data-state='done']) .crow-preloader__skip {
   animation: crow-vanish 0.4s ease-in forwards;
+  pointer-events: none;
+}
+/* The feather is drawn up toward the eye, to leave with the others. */
+.crow-preloader:is([data-state='leaving'], [data-state='revealing'], [data-state='done']) .crow-preloader__load {
+  animation: crow-lift 0.75s cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
 }
 .crow-preloader:is([data-state='revealing'], [data-state='fading'], [data-state='done']) { pointer-events: none; }
 .crow-preloader[data-state='fading'] { opacity: 0; transition: opacity 0.4s linear; }
@@ -73,4 +107,8 @@
 
 @keyframes crow-appear { to { opacity: 1; } }
 @keyframes crow-vanish { from { opacity: 1; } to { opacity: 0; } }
+@keyframes crow-lift {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(calc(var(--crow-eye) * -0.6)) rotate(-14deg) scale(0.75); }
+}
 @keyframes crow-failsafe { to { opacity: 0; visibility: hidden; } }

@@ -740,6 +740,7 @@ export function createCrowPreloader(root, options = {}) {
   };
 
   const setCount = (value) => {
+    root.style.setProperty('--crow-progress', value.toFixed(4));
     const n = String(Math.floor(value * 100 + 1e-6));
     if (count && count.textContent !== n) {
       count.textContent = n;
