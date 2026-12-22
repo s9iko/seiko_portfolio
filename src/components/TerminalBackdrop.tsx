@@ -6,7 +6,7 @@ export default function TerminalBackdrop() {
   return (
     <div aria-hidden="true" className="absolute inset-0">
       {/* Dimmed because the glyphs share the crimson of the text above them. */}
-      <div className="sticky top-0 h-svh opacity-35">
+      <div className="sticky top-0 h-lvh opacity-35">
         <FaultyTerminal
           tint="#801a23"
           glyphs="blocks"

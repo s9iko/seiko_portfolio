@@ -4,7 +4,7 @@ import PillLink from "./ui/PillLink";
 
 export default function Projects() {
   return (
-    <section id="projects" className="panel-surface scroll-mt-14 px-5 pt-10 pb-10">
+    <section id="projects" className="panel-surface page-gutter scroll-mt-14 pt-10 pb-10">
       <div className="mx-auto max-w-page">
         <div className="mb-12 flex flex-col items-start gap-5 sm:mb-20 sm:flex-row sm:justify-between">
           <div>

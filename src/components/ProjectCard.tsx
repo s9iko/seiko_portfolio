@@ -30,7 +30,7 @@ export default function ProjectCard({ title, description, href, image, featured,
       </div>
       <div className={featured ? "p-4 pb-6 sm:px-6 sm:pt-6" : "p-4 pb-6"}>
         <h3 className="text-xl font-bold text-crimson">{title}</h3>
-        <p className={`text-sm leading-relaxed ${featured ? "mt-1 max-w-[25rem]" : "mt-2"}`}>{description}</p>
+        <p className={`text-base leading-relaxed ${featured ? "mt-1 max-w-[25rem]" : "mt-2"}`}>{description}</p>
       </div>
     </a>
   );

@@ -110,7 +110,7 @@ function ArrowButton({ label, onClick, path, className }: ArrowButtonProps) {
       type="button"
       aria-label={label}
       onClick={onClick}
-      className={`flex size-10 cursor-pointer items-center justify-center rounded-full border-2 border-crimson transition-colors hover:bg-crimson ${className}`}
+      className={`flex size-11 cursor-pointer items-center justify-center rounded-full border-2 border-crimson transition-colors hover:bg-crimson ${className}`}
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" aria-hidden="true" className="size-7">
         <path d={path} />

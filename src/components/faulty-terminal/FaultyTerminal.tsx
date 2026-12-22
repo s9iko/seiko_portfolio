@@ -803,7 +803,9 @@ export default function FaultyTerminal({
       const s = settingsRef.current;
       view.width = Math.max(1, container.clientWidth);
       view.height = Math.max(1, container.clientHeight);
-      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, 2);
+      // Phones are touch-first and fill-rate limited, so they render at a lower density.
+      const cap = window.matchMedia?.('(pointer: coarse)').matches ? 1.5 : 2;
+      view.ratio = Math.min(s.dpr || window.devicePixelRatio || 1, cap);
       view.columns = Math.min(1, view.width / view.height / 1.5);
       canvas.width = Math.max(1, Math.round(view.width * view.ratio));
       canvas.height = Math.max(1, Math.round(view.height * view.ratio));

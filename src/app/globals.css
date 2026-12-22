@@ -33,10 +33,33 @@
   background: color-mix(in srgb, var(--color-card) 60%, transparent);
 }
 
+/* Side padding for page sections: 1.25rem, or the notch inset in landscape if larger. */
+@utility page-gutter {
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+
+/* Grows a small link's touch area to 44x44 without changing how it looks or lays out. */
+@utility tap-target {
+  position: relative;
+  &::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: max(100%, 44px);
+    height: max(100%, 44px);
+    translate: -50% -50%;
+  }
+}
+
 @layer base {
   html {
     background: var(--color-ink);
     color: #fff;
+    /* Stops iOS from inflating text when the phone turns sideways. */
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
   @media (prefers-reduced-motion: no-preference) {
     html {

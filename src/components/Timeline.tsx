@@ -21,10 +21,10 @@ function TimelineItem({ organization, role, period, details }: ExperienceEntry) 
       <span aria-hidden="true" className="absolute top-1.5 left-0 z-10 size-3 rounded-full bg-crimson" />
       <div className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between sm:gap-6">
         <h3>{organization}</h3>
-        <p className="text-sm text-muted sm:shrink-0">{period}</p>
+        <p className="text-base text-muted sm:shrink-0">{period}</p>
       </div>
-      <p className="text-sm text-crimson-bright">{role}</p>
-      <ul className="mt-4 list-disc space-y-4 pl-5 text-[15px] leading-relaxed marker:text-[0.7em] sm:max-w-[36rem]">
+      <p className="text-base text-crimson-bright">{role}</p>
+      <ul className="mt-4 list-disc space-y-4 pl-5 leading-relaxed marker:text-[0.7em] sm:max-w-[36rem]">
         {details.map((detail) => (
           <li key={detail} className="whitespace-pre-line">
             {detail}

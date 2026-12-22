@@ -21,7 +21,7 @@ export default function Home() {
             <Intro />
             <Projects />
             {/* One anchor for both, so "About Me" stays active through the timeline. */}
-            <div id="about" className="scroll-mt-10 mx-auto max-w-content px-5 pt-16 pb-20 sm:pt-22 sm:pb-26">
+            <div id="about" className="scroll-mt-10 mx-auto max-w-content page-gutter pt-16 pb-20 sm:pt-22 sm:pb-26">
               <About />
               <Experience />
             </div>

@@ -7,7 +7,7 @@ export default function Hero() {
       {/* CrowHero pins itself while scrolling. This layer spans the whole pinned
           distance, and the sticky child keeps the backdrop in view within it. */}
       <div aria-hidden="true" className="absolute inset-0">
-        <div className="sticky top-0 h-svh overflow-hidden">
+        <div className="sticky top-0 h-lvh overflow-hidden">
           <Image src="/images/hero-bg.jpeg" alt="" fill preload sizes="100vw" className="object-cover" />
           <div className="absolute inset-x-0 bottom-0 h-1/4 bg-linear-to-b from-transparent to-ink" />
         </div>

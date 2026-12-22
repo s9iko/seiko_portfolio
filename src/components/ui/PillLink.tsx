@@ -5,7 +5,7 @@ export default function PillLink({ href, className = "", ...props }: ComponentPr
   return (
     <a
       href={href || undefined}
-      className={`inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/60 px-4 py-1.5 text-sm transition-colors hover:border-crimson hover:bg-crimson ${className}`}
+      className={`tap-target inline-flex shrink-0 items-center justify-center gap-1.5 rounded-full border border-white/60 px-4 py-1.5 text-base transition-colors lg:text-sm hover:border-crimson hover:bg-crimson ${className}`}
       {...props}
     />
   );

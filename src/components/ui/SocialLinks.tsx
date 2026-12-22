@@ -11,7 +11,7 @@ export default function SocialLinks({ links, size = "sm", className = "" }: Prop
           <a
             href={href || undefined}
             aria-label={label}
-            className="block transition-colors hover:text-crimson-bright"
+            className="tap-target block transition-colors hover:text-crimson-bright"
           >
             <Icon name={icon} className={size === "lg" ? "size-8 sm:size-11" : "size-5"} />
           </a>
