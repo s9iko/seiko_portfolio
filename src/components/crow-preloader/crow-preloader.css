@@ -1,114 +1,56 @@
-/* Crow preloader. The overlay is opaque before any script runs, so the page
-   never flashes, and it removes itself if the script never arrives. */
-
+/* Crow preloader. Two colours only: black and deep crimson. */
 .crow-preloader {
-  --crow-eye: min(20.8vw, 20.5vh);
+  --crow-black: #000;
+  --crow-crimson: 176, 14, 34;
   position: fixed;
   inset: 0;
   z-index: 9999;
-  background: #000;
-  color: #f0626a;
-  font-family: inherit; /* the site's own typeface */
-  animation: crow-failsafe 0.5s 12s forwards;
+  overflow: hidden;
+  contain: strict;
+  animation: crow-failsafe .5s 12s forwards; /* only if the script never arrives */
 }
-.crow-preloader[hidden] { display: none; }
-
-/* Script is running: its own timers take over, and the canvas paints the black. */
-.crow-preloader[data-state] { animation: none; background: none; }
-
-.crow-preloader canvas {
+.crow-preloader[data-state] { animation: none; }
+.crow-preloader__backdrop {
   position: absolute;
   inset: 0;
-  display: block;
-  width: 100%;
-  height: 100%;
+  background: var(--crow-black);
 }
-
-/* Load indicator: one crow feather, lit from quill to tip as the page loads. */
-.crow-preloader__load {
+.crow-preloader__glow {
   position: absolute;
   left: 50%;
-  top: calc(47% + var(--crow-eye) * 1.72);
-  width: max(150px, calc(var(--crow-eye) * 1.5));
-  translate: -50% 0;
-  opacity: 0;
-  animation: crow-appear 1.2s 0.7s ease-out forwards;
-}
-.crow-preloader__load svg { display: block; width: 100%; height: auto; overflow: visible; }
-.crow-preloader__unlit { fill: #12040a; stroke: #7c1526; stroke-width: 0.8; }
-.crow-preloader__lit {
-  filter: drop-shadow(0 0 5px rgb(224 34 58 / 0.55));
-}
-/* The mask's soft right edge travels along the feather (330 = its SVG width). */
-.crow-preloader__light { transform: translateX(calc(var(--crow-progress, 0) * 330px)); }
-.crow-preloader__count {
-  margin: 8px 0 0;
-  text-align: center;
-  color: #f0626a;
-  font-size: clamp(14px, calc(var(--crow-eye) * 0.1), 18px);
-  font-weight: 500;
-  line-height: 1;
-  font-variant-numeric: tabular-nums;
-  text-shadow: 0 0 14px rgb(224 34 58 / 0.7);
-}
-.crow-preloader__count::after { content: '%'; }
-
-/* Skip: underlined by the same tapering line that edges the eyelid. */
-.crow-preloader__skip {
-  position: absolute;
-  right: max(16px, env(safe-area-inset-right));
-  bottom: max(16px, env(safe-area-inset-bottom));
-  min-width: 76px;
-  min-height: 44px;
-  padding: 0 16px;
-  border: 0;
-  background: none;
-  color: #dc5560;
-  font: inherit;
-  font-size: 14px;
-  font-weight: 500;
-  cursor: pointer;
-  opacity: 0;
-  animation: crow-appear 0.8s 1.6s ease-out forwards;
-  transition: color 0.25s, text-shadow 0.25s;
-}
-.crow-preloader__skip::after {
-  content: '';
-  position: absolute;
-  left: 6px;
-  right: 6px;
-  bottom: 7px;
-  height: 2px;
+  top: 50%;
+  width: 92vmin;
+  height: 92vmin;
+  margin: -46vmin 0 0 -46vmin;
   border-radius: 50%;
-  background: linear-gradient(90deg, transparent, #c8142e 30%, #ff8070 52%, #c8142e 74%, transparent);
-  opacity: 0.75;
-  scale: 0.7 1;
-  transition: scale 0.35s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.25s;
+  background: radial-gradient(closest-side,
+    rgba(var(--crow-crimson), .42) 0%, rgba(var(--crow-crimson), .2) 30%,
+    rgba(var(--crow-crimson), .06) 62%, rgba(var(--crow-crimson), 0) 100%);
+  opacity: 0;
+  will-change: transform, opacity;
 }
-.crow-preloader__skip:hover, .crow-preloader__skip:focus-visible { color: #ff9a8e; text-shadow: 0 0 14px rgb(224 34 58 / 0.8); }
-.crow-preloader__skip:hover::after, .crow-preloader__skip:focus-visible::after { scale: 1; opacity: 1; }
-.crow-preloader__skip:focus-visible { outline: 2px solid #e0223a; outline-offset: -2px; }
+.crow-preloader__stage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
 
-.crow-preloader:is([data-state='leaving'], [data-state='revealing'], [data-state='done']) .crow-preloader__skip {
-  animation: crow-vanish 0.4s ease-in forwards;
-  pointer-events: none;
-}
-/* The feather is drawn up toward the eye, to leave with the others. */
-.crow-preloader:is([data-state='leaving'], [data-state='revealing'], [data-state='done']) .crow-preloader__load {
-  animation: crow-lift 0.75s cubic-bezier(0.5, 0, 0.8, 0.4) forwards;
-}
-.crow-preloader:is([data-state='revealing'], [data-state='fading'], [data-state='done']) { pointer-events: none; }
-.crow-preloader[data-state='fading'] { opacity: 0; transition: opacity 0.4s linear; }
-.crow-preloader[data-state='done'] { visibility: hidden; }
+/* The eye, glow and backdrop are set by the script, in step with the eyelids and crows. */
+.crow-preloader.is-revealing { pointer-events: none; }
+.crow-preloader.is-reduced.is-revealing[data-state] { animation: crow-fade-out .5s ease forwards; }
 
-/* The gutter keeps the scrollbar's space, so the page is laid out at its final
-   width while locked, and scroll-pinned sections measure correctly. */
-.crow-preloader-lock { overflow: hidden; scrollbar-gutter: stable; }
-
-@keyframes crow-appear { to { opacity: 1; } }
-@keyframes crow-vanish { from { opacity: 1; } to { opacity: 0; } }
-@keyframes crow-lift {
-  from { opacity: 1; transform: none; }
-  to { opacity: 0; transform: translateY(calc(var(--crow-eye) * -0.6)) rotate(-14deg) scale(0.75); }
+.crow-preloader__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
+/* Reserving the scrollbar's space keeps scroll-pinned sections measuring correctly. */
+html.crow-preloader-lock { overflow: hidden; scrollbar-gutter: stable; }
+
+@keyframes crow-fade-out { to { opacity: 0; } }
 @keyframes crow-failsafe { to { opacity: 0; visibility: hidden; } }
